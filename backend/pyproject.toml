@@ -1,0 +1,6 @@
+[project]
+name = "opsforge"
+version = "0.1.0"
+description = "OpsForge local backend"
+requires-python = ">=3.12,<3.13"
+dependencies = []

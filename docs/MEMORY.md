@@ -10,7 +10,7 @@
 
 ## Current Status
 
-The monorepo directory skeleton exists, and the repository has ignore rules, line-ending rules, a commit-message hook with tests, a PR template and branch-protection notes. Tooling and the first package manifests are the next step.
+The monorepo directory skeleton and both workspaces exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed.
 
 The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Phase 0 can proceed without most of those answers, except the licence check in TASK-004, which must finish before any code is reused or copied.
 
@@ -26,6 +26,7 @@ The project is waiting on the owner's confirmation of the proposed items listed 
 - `TEST_PLAN.md` written (252 tests across 32 areas, fix verification matrix, PRD success-criteria traceability).
 - **TASK-001**: Created the monorepo skeleton from `ARCHITECTURE.md` and recorded the project documents under `docs/`.
 - **TASK-002**: Added `.gitignore`, `.gitattributes`, the Conventional Commits hook and tests, the pull-request template and `docs/git-workflow.md`.
+- **TASK-003**: Set up the pnpm and uv workspaces, pinned pnpm 12.29.0, generated both lockfiles and documented the setup.
 
 ## Current Task
 
@@ -33,7 +34,7 @@ None.
 
 ## Next Step
 
-Start **TASK-003**: set up workspaces with pnpm for the UI packages and uv for Python.
+Start **TASK-004**: record the licences of both source repositories and decide what can be reused.
 
 Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
 
@@ -41,7 +42,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 
 | Phase | Tasks | Done |
 |---|---|---|
-| Phase 0: Setup | 16 | 2 |
+| Phase 0: Setup | 16 | 3 |
 | Phase 1: Shell, backend link and command palette | 17 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | 0 |
@@ -50,7 +51,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 | Phase 6: Automation | 13 | 0 |
 | Phase 7: Remote management | 19 | 0 |
 | Phase 8: Packaging and release | 11 | 0 |
-| **Total** | **195** | **2** |
+| **Total** | **195** | **3** |
 
 ## Waiting for Owner Decisions
 
@@ -91,6 +92,7 @@ These are open. Do not decide them silently; ask.
 | 2026-12-15 | Wrote `PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `RULES.md`, `TASKS.md`, `DECISIONS.md`, this file and `TEST_PLAN.md`. No code written. |
 | 2026-12-15 | TASK-001: created the monorepo skeleton. |
 | 2026-12-15 | TASK-002: configured Git, commit checking and the PR template; enabled `core.hooksPath=.githooks` locally. |
+| 2026-12-15 | TASK-003: set up pnpm 12.29.0 and uv 0.13.15 workspaces with committed lockfiles. |
 
 ## How to Update This File
 

@@ -1,0 +1,9 @@
+{
+  "name": "opsforge",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "test:commits": "node --test scripts/verify-commit.test.mjs"
+  }
+}
