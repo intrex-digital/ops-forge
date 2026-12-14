@@ -6,11 +6,11 @@
 
 **Last updated:** 2026-12-15
 **Project:** OpsForge
-**Stage:** Planning complete, development not started
+**Stage:** Phase 0 in progress
 
 ## Current Status
 
-Planning documents are written. No repository, code or tooling exists yet.
+The monorepo directory skeleton exists. Tooling and the first package manifests are the next step.
 
 The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Development can start at TASK-001 once the owner says to begin. Phase 0 can proceed without most of those answers, except the licence check in TASK-004, which must finish before any code is reused or copied.
 
@@ -24,14 +24,15 @@ The project is waiting on the owner's confirmation of the proposed items listed 
 - `TASKS.md` written (195 tasks across Phases 0 to 8).
 - `DECISIONS.md` written (33 decisions: 14 accepted, 16 proposed, 3 pending).
 - `TEST_PLAN.md` written (252 tests across 32 areas, fix verification matrix, PRD success-criteria traceability).
+- **TASK-001**: Created the monorepo skeleton from `ARCHITECTURE.md` and recorded the project documents under `docs/`.
 
 ## Current Task
 
-None in progress.
+None.
 
 ## Next Step
 
-Start **TASK-001**: create the monorepo skeleton and move `PRD.md`, `ARCHITECTURE.md` and `DESIGN.md` into `docs/` (keeping `RULES.md`, `TASKS.md`, `DECISIONS.md` and `MEMORY.md` at the root).
+Start **TASK-002**: configure Git (`.gitignore`, `.gitattributes`, branch protection notes, Conventional Commits check, PR template).
 
 Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
 
@@ -39,7 +40,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 
 | Phase | Tasks | Done |
 |---|---|---|
-| Phase 0: Setup | 16 | 0 |
+| Phase 0: Setup | 16 | 1 |
 | Phase 1: Shell, backend link and command palette | 17 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | 0 |
@@ -48,7 +49,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 | Phase 6: Automation | 13 | 0 |
 | Phase 7: Remote management | 19 | 0 |
 | Phase 8: Packaging and release | 11 | 0 |
-| **Total** | **195** | **0** |
+| **Total** | **195** | **1** |
 
 ## Waiting for Owner Decisions
 
@@ -87,6 +88,7 @@ These are open. Do not decide them silently; ask.
 | Date | What happened |
 |---|---|
 | 2026-12-15 | Wrote `PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `RULES.md`, `TASKS.md`, `DECISIONS.md`, this file and `TEST_PLAN.md`. No code written. |
+| 2026-12-15 | TASK-001: created the monorepo skeleton. |
 
 ## How to Update This File
 

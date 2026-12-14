@@ -73,7 +73,7 @@ Phases 1, 2, 6 and 7 come from your spec. Phases 0, 3, 4, 5 and 8 are **proposed
 | Phase 8: Packaging and release | 11 | TASK-185 to TASK-195 | 0 |
 | **Total** | **195** | | **0** |
 
-**Next task:** TASK-001
+**Next task:** TASK-002
 
 ---
 
@@ -83,7 +83,8 @@ _Proposed. Foundation before any feature work._
 
 ### Repository and tooling
 
-- [ ] **TASK-001** Create the monorepo skeleton from ARCHITECTURE.md (`apps/desktop`, `backend`, `packages/contract`, `docs`, `build`); move PRD, ARCHITECTURE and DESIGN into `docs/`, keep RULES at the root
+- [x] **TASK-001** Create the monorepo skeleton from ARCHITECTURE.md (`apps/desktop`, `backend`, `packages/contract`, `docs`, `build`); move PRD, ARCHITECTURE and DESIGN into `docs/`, keep RULES at the root
+  - Note: PRD, ARCHITECTURE, DESIGN and RULES were already under `docs/`. They were left there so the existing documentation layout stays consistent; the skeleton follows `ARCHITECTURE.md`.
 - [ ] **TASK-002** Configure Git: `.gitignore`, `.gitattributes`, branch protection notes, Conventional Commits check, PR template
 - [ ] **TASK-003** Set up workspaces: pnpm for the UI packages, uv for Python
 - [ ] **TASK-004** Record the licences of both source repos and decide what can be reused or must be rebuilt (IT Tools is, as far as I know, GPL-3.0; confirm both) in `docs/upstream-notes.md`
@@ -481,4 +482,3 @@ _Proposed. Ship version 1.0._
 - [ ] **TASK-193** Final security review against ARCHITECTURE.md rules
 - [ ] **TASK-194** Write the user guide and release notes
 - [ ] **TASK-195** Tag version 1.0
-
