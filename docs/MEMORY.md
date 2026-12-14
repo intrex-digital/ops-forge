@@ -6,11 +6,11 @@
 
 **Last updated:** 2026-12-15
 **Project:** OpsForge
-**Stage:** Phase 0 in progress
+**Stage:** Phase 0 complete; Phase 1 next
 
 ## Current Status
 
-The monorepo skeleton, workspaces, upstream inventory and the Electron/React/Vite desktop baseline exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed). `docs/upstream-notes.md` lists all 15 Windows tools and all 86 IT Tools and the gaps each must close. The desktop app opens an empty window from the built renderer, with strict TypeScript, working path aliases, locked-down Electron defaults, the light/dark design tokens mapped into Tailwind, IBM Plex fonts bundled offline, and ESLint, Prettier and Vitest configured. The Python backend has its package layout, a passing Ruff, mypy strict and pytest setup, and a minimal FastAPI app with `/health`. A Windows CI workflow covers both packages and pull-request titles.
+Phase 0 (setup) is complete. The monorepo skeleton, workspaces, upstream inventory and the Electron/React/Vite desktop baseline exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed). `docs/upstream-notes.md` lists all 15 Windows tools and all 86 IT Tools and the gaps each must close. The desktop app opens an empty window from the built renderer, with strict TypeScript, working path aliases, locked-down Electron defaults, the light/dark design tokens mapped into Tailwind, IBM Plex fonts bundled offline, and ESLint, Prettier and Vitest configured. The Python backend has its package layout, a passing Ruff, mypy strict and pytest setup, and a minimal FastAPI app with `/health`. A Windows CI workflow covers both packages and pull-request titles.
 
 The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Phase 0 can proceed without those answers.
 
@@ -39,6 +39,7 @@ The project is waiting on the owner's confirmation of the proposed items listed 
 - **TASK-013**: Added the minimal FastAPI app with a Pydantic `/health` response and a passing TestClient test; API docs pages are disabled.
 - **TASK-014**: Added `.github/workflows/ci.yml` with commit-message, desktop and backend jobs on Windows runners, pinned Actions, lockfile installs and the local checks.
 - **TASK-015**: Documented the clean-snapshot, per-test checkpoint and revert procedure for the Windows test VM in `docs/test-vm.md`.
+- **TASK-016**: Reviewed Phase 0 from a fresh clone. pnpm and uv installed from the lockfiles; desktop lint, format, type check, tests and build passed; backend Ruff, mypy and pytest passed; the built Electron window opened. Updated `README.md` for the repository entry point.
 
 ## Current Task
 
@@ -46,7 +47,7 @@ None.
 
 ## Next Step
 
-Start **TASK-016**: review Phase 0 and verify that a fresh clone builds, runs and passes lint, type checks and tests.
+Start **TASK-017**: Electron main starts and stops the Python backend on a random loopback port with a per-launch token and crash restart.
 
 Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
 
@@ -54,7 +55,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 
 | Phase | Tasks | Done |
 |---|---|---|
-| Phase 0: Setup | 16 | 15 |
+| Phase 0: Setup | 16 | 16 |
 | Phase 1: Shell, backend link and command palette | 17 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | 0 |
@@ -63,7 +64,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 | Phase 6: Automation | 13 | 0 |
 | Phase 7: Remote management | 19 | 0 |
 | Phase 8: Packaging and release | 11 | 0 |
-| **Total** | **195** | **15** |
+| **Total** | **195** | **16** |
 
 ## Waiting for Owner Decisions
 
@@ -117,6 +118,7 @@ These are open. Do not decide them silently; ask.
 | 2026-12-15 | TASK-013: added the FastAPI `/health` endpoint with a Pydantic model and TestClient test; Ruff, mypy and pytest pass. |
 | 2026-12-15 | TASK-014: added the Windows CI workflow, PR-title check and pinned Actions; local equivalents pass and the workflow YAML parses. |
 | 2026-12-15 | TASK-015: documented the Windows test VM baseline, snapshots, revert procedure and safety limits. |
+| 2026-12-15 | TASK-016: fresh-clone review passed for desktop and backend; built Electron window verified; README updated; Phase 0 complete. |
 
 ## How to Update This File
 
