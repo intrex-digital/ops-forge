@@ -92,4 +92,11 @@ uv workspace list
 ```
 
 Run Python tools through the workspace environment, for example
-`uv run pytest` once the backend test setup is added in TASK-012.
+`uv run --directory backend pytest`. The backend commands are:
+
+```sh
+uv run --directory backend ruff check .
+uv run --directory backend ruff format --check .
+uv run --directory backend mypy
+uv run --directory backend pytest
+```

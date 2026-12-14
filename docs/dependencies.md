@@ -38,5 +38,14 @@ intentional, and review them with the lockfile.
 | globals | 17.15.0 | MIT | Browser and Node global definitions for ESLint |
 | prettier | 3.10.3 | MIT | Code formatting and format checks |
 
+## Backend
+
+| Package | Version | Licence | Why |
+|---|---|---|---|
+| hatchling | 1.33.0 | MIT | Build backend for the Python package |
+| ruff | 0.17.7 | MIT | Python linting and format checks |
+| mypy | 2.4.1 | MIT | Strict static type checking |
+| pytest | 9.2.0 | MIT | Python test runner |
+
 `electron-vite` is a build tool, not a runtime dependency. The renderer is
 bundled by Vite; Electron itself is provided by its own package at runtime.

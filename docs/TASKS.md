@@ -62,7 +62,7 @@ Phases 1, 2, 6 and 7 come from your spec. Phases 0, 3, 4, 5 and 8 are **proposed
 
 | Phase | Tasks | Range | Done |
 |---|---|---|---|
-| Phase 0: Setup | 16 | TASK-001 to TASK-016 | 11 |
+| Phase 0: Setup | 16 | TASK-001 to TASK-016 | 12 |
 | Phase 1: Shell, backend link and command palette | 17 | TASK-017 to TASK-033 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | TASK-034 to TASK-051 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | TASK-052 to TASK-098 | 0 |
@@ -71,9 +71,9 @@ Phases 1, 2, 6 and 7 come from your spec. Phases 0, 3, 4, 5 and 8 are **proposed
 | Phase 6: Automation | 13 | TASK-153 to TASK-165 | 0 |
 | Phase 7: Remote management | 19 | TASK-166 to TASK-184 | 0 |
 | Phase 8: Packaging and release | 11 | TASK-185 to TASK-195 | 0 |
-| **Total** | **195** | | **11** |
+| **Total** | **195** | | **12** |
 
-**Next task:** TASK-012
+**Next task:** TASK-013
 
 ---
 
@@ -101,7 +101,7 @@ _Proposed. Foundation before any feature work._
 
 ### Backend setup
 
-- [ ] **TASK-012** Initialize the Python project: `pyproject.toml`, ruff, mypy strict, pytest
+- [x] **TASK-012** Initialize the Python project: `pyproject.toml`, ruff, mypy strict, pytest
 - [ ] **TASK-013** Create a minimal FastAPI app with a `/health` endpoint and a Pydantic response model, with a test
 
 ### Quality and safety
