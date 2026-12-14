@@ -38,6 +38,7 @@ The project is waiting on the owner's confirmation of the proposed items listed 
 - **TASK-012**: Initialized the Python backend package with Hatchling, Ruff, mypy strict and pytest; the package metadata test passes.
 - **TASK-013**: Added the minimal FastAPI app with a Pydantic `/health` response and a passing TestClient test; API docs pages are disabled.
 - **TASK-014**: Added `.github/workflows/ci.yml` with commit-message, desktop and backend jobs on Windows runners, pinned Actions, lockfile installs and the local checks.
+- **TASK-015**: Documented the clean-snapshot, per-test checkpoint and revert procedure for the Windows test VM in `docs/test-vm.md`.
 
 ## Current Task
 
@@ -45,7 +46,7 @@ None.
 
 ## Next Step
 
-Start **TASK-015**: document the Windows test VM snapshot and revert procedure for all destructive tests.
+Start **TASK-016**: review Phase 0 and verify that a fresh clone builds, runs and passes lint, type checks and tests.
 
 Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
 
@@ -53,7 +54,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 
 | Phase | Tasks | Done |
 |---|---|---|
-| Phase 0: Setup | 16 | 14 |
+| Phase 0: Setup | 16 | 15 |
 | Phase 1: Shell, backend link and command palette | 17 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | 0 |
@@ -62,7 +63,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 | Phase 6: Automation | 13 | 0 |
 | Phase 7: Remote management | 19 | 0 |
 | Phase 8: Packaging and release | 11 | 0 |
-| **Total** | **195** | **14** |
+| **Total** | **195** | **15** |
 
 ## Waiting for Owner Decisions
 
@@ -83,7 +84,7 @@ These are open. Do not decide them silently; ask.
 ## Known Issues and Risks
 
 - **Phase 3 is large** (47 tasks) and touches destructive operations. It must not start until Phase 2 (Action pipeline) passes its review.
-- **No test VM exists yet.** Destructive tests must not run until it is set up (TASK-015).
+- **No test VM exists yet.** The snapshot and revert procedure is documented in `docs/test-vm.md`, but the VM must be provisioned before the first `+V` test.
 - **The preload bridge is not configured yet.** `electron-vite` therefore warns about a missing preload config; TASK-020 adds the typed allow-list.
 - **The production CSP is intentionally narrow.** It allows only `'self'` for connections and no frames. TASK-017/TASK-018 must add the loopback backend origin to `connect-src`, and TASK-100 must open a tightly scoped path for the sandboxed preview frame.
 - **CI has not run on GitHub yet.** The workflow YAML and local equivalents pass, but the first push or pull request must confirm the pinned Actions and `windows-latest` runner setup. Branch protection still has to be applied in GitHub settings.
@@ -115,6 +116,7 @@ These are open. Do not decide them silently; ask.
 | 2026-12-15 | TASK-012: initialized the Python package and configured Ruff, mypy strict and pytest; all checks pass. |
 | 2026-12-15 | TASK-013: added the FastAPI `/health` endpoint with a Pydantic model and TestClient test; Ruff, mypy and pytest pass. |
 | 2026-12-15 | TASK-014: added the Windows CI workflow, PR-title check and pinned Actions; local equivalents pass and the workflow YAML parses. |
+| 2026-12-15 | TASK-015: documented the Windows test VM baseline, snapshots, revert procedure and safety limits. |
 
 ## How to Update This File
 

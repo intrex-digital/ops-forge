@@ -42,7 +42,7 @@ OpsForge is working when all of these are true:
 
 ## Test Environment
 
-- **Windows 10 and Windows 11 test VMs** with a clean snapshot and a documented revert procedure (TASK-015). All `+V` tests run only here.
+- **Windows 10 and Windows 11 test VMs** with a clean snapshot and a documented revert procedure (`docs/test-vm.md`, TASK-015). All `+V` tests run only here.
 - **Second VM** on the same network for network scans, remote access checks and Phase 7 (agent and dashboard).
 - **Seed script for the VM** creating: extra local users and groups, a junction and a symlink loop in a test folder, a slow fake uninstaller, a 32-bit test app, a test service with dependents, a Security log with level 0 events, a near-full disk, a USB storage test device (or virtual equivalent) and a non-elevated launch shortcut.
 - **Canary secrets**: unique strings typed into every secret field and password flow, then searched for in logs, audit data, storage, crash dumps and process command lines.
