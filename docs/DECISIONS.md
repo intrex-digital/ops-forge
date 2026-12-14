@@ -76,9 +76,10 @@ What this means for the work (benefits, costs, constraints).
 | 028 | Packaging: electron-builder and PyInstaller, signed builds | Proposed |
 | 029 | Git workflow, Conventional Commits and a Windows test VM | Proposed |
 | 030 | Document precedence and phase plan | Proposed |
-| 031 | Reuse of code from the two source repos | Pending |
+| 031 | Reuse of code from the two source repos | Superseded by ADR-034 |
 | 032 | Bengali language support in the interface | Pending |
 | 033 | Code signing certificate and auto-update service | Pending |
+| 034 | Rebuild upstream tools without copying source code | Proposed |
 
 ---
 
@@ -627,7 +628,7 @@ Consequences:
 ---
 
 ## ADR-031: Reuse of code from the two source repos
-Status: Pending
+Status: Superseded by ADR-034
 Date: 2026-12-15
 
 Decision:
@@ -678,3 +679,39 @@ Standard or extended-validation certificate; auto-update through a self-hosted s
 
 Consequences:
 Needed before Phase 8. The portable edition updates by replacing the file.
+
+---
+
+## ADR-034: Rebuild upstream tools without copying source code
+Status: Proposed
+Date: 2026-12-15
+
+Decision:
+Do not copy code, tests, assets or documentation wording from either upstream
+repository into OpsForge. Rebuild all 15 Windows tools and all 86 utility tools
+independently from the PRD, observed behaviour, public standards and
+independently written tests. Supersedes ADR-031.
+
+Reason:
+The licence review found that IT Tools is GPL-3.0 and Windows Power Tool is
+PolyForm Noncommercial 1.0.0. Copying IT Tools code would impose GPL-3.0 terms
+on the distributed combined work. The PolyForm licence permits noncommercial
+use only and is not a licence we can rely on for a product aimed at managed IT
+service providers. The two licences cannot be combined for reuse, so rebuilding
+keeps the licence choice for OpsForge open and avoids copying code that the
+project may not be able to distribute.
+
+Alternatives considered:
+- Reuse both codebases and publish OpsForge under GPL-3.0. Still blocked by the
+  Windows Power Tool's noncommercial restriction.
+- Reuse only IT Tools under GPL-3.0. Makes OpsForge a GPL-3.0 distribution and
+  requires a deliberate owner and legal decision.
+- Reuse only Windows Power Tool. Not permitted for commercial use without
+  separate permission from its licensor.
+
+Consequences:
+All tools need independent implementations and tests. Upstream repositories
+remain behavioural references only. `docs/upstream-notes.md` records the
+licences and snapshot commits. A future reuse request needs owner approval, a
+licence review and a superseding ADR. This decision is Proposed until the owner
+confirms it; the implementation follows the safe no-reuse path meanwhile.

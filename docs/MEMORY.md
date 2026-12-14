@@ -10,9 +10,9 @@
 
 ## Current Status
 
-The monorepo directory skeleton and both workspaces exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed.
+The monorepo directory skeleton and both workspaces exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed).
 
-The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Phase 0 can proceed without most of those answers, except the licence check in TASK-004, which must finish before any code is reused or copied.
+The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Phase 0 can proceed without those answers.
 
 ## Completed
 
@@ -22,11 +22,12 @@ The project is waiting on the owner's confirmation of the proposed items listed 
 - `DESIGN.md` written (visual system, components, UX states).
 - `RULES.md` written (AI and developer rulebook).
 - `TASKS.md` written (195 tasks across Phases 0 to 8).
-- `DECISIONS.md` written (33 decisions: 14 accepted, 16 proposed, 3 pending).
+- `DECISIONS.md` written (34 decisions: 14 accepted, 17 proposed, 2 pending, 1 superseded).
 - `TEST_PLAN.md` written (252 tests across 32 areas, fix verification matrix, PRD success-criteria traceability).
 - **TASK-001**: Created the monorepo skeleton from `ARCHITECTURE.md` and recorded the project documents under `docs/`.
 - **TASK-002**: Added `.gitignore`, `.gitattributes`, the Conventional Commits hook and tests, the pull-request template and `docs/git-workflow.md`.
 - **TASK-003**: Set up the pnpm and uv workspaces, pinned pnpm 12.29.0, generated both lockfiles and documented the setup.
+- **TASK-004**: Reviewed both upstream licences and recorded the no-code-reuse decision in `docs/upstream-notes.md` and ADR-034.
 
 ## Current Task
 
@@ -34,7 +35,7 @@ None.
 
 ## Next Step
 
-Start **TASK-004**: record the licences of both source repositories and decide what can be reused.
+Start **TASK-005**: inventory both source repos (each tool, current behaviour and known problems) in `docs/upstream-notes.md`.
 
 Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
 
@@ -42,7 +43,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 
 | Phase | Tasks | Done |
 |---|---|---|
-| Phase 0: Setup | 16 | 3 |
+| Phase 0: Setup | 16 | 4 |
 | Phase 1: Shell, backend link and command palette | 17 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | 0 |
@@ -51,7 +52,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 | Phase 6: Automation | 13 | 0 |
 | Phase 7: Remote management | 19 | 0 |
 | Phase 8: Packaging and release | 11 | 0 |
-| **Total** | **195** | **3** |
+| **Total** | **195** | **4** |
 
 ## Waiting for Owner Decisions
 
@@ -63,7 +64,7 @@ These are open. Do not decide them silently; ask.
 4. **ADR-019:** loopback HTTP with a per-launch token between UI and backend (alternative: named pipe).
 5. **ADR-027 and `DESIGN.md`:** IBM Plex fonts and the teal-blue accent, or supply brand colours, fonts and a logo.
 6. **ADR-022:** monorepo with pnpm and uv (open to other tools).
-7. **ADR-031 (pending):** whether code from the two source repos can be reused. Depends on the licence review in TASK-004.
+7. **ADR-034 (proposed):** confirm that no code from either upstream repository will be reused. The licence review is complete: IT Tools is GPL-3.0; Windows Power Tool is PolyForm Noncommercial 1.0.0.
 8. **ADR-032 (pending):** whether the interface needs Bengali text support.
 9. **ADR-033 (pending):** code-signing certificate and auto-update approach (needed before Phase 8).
 10. Confirm every remaining **Proposed** ADR, or change it with a superseding ADR.
@@ -71,7 +72,6 @@ These are open. Do not decide them silently; ask.
 
 ## Known Issues and Risks
 
-- **Licences are unchecked.** IT Tools is, as far as I know, GPL-3.0; this is unverified, and the Windows Power Tool's licence has not been looked at. Until TASK-004 is done, do not copy code from either repo; rebuild from behaviour.
 - **Colour contrast is unverified.** The token values in `DESIGN.md` must be checked against WCAG 2.2 AA in both themes when they are implemented (TASK-009).
 - **Upstream behaviour not yet inventoried.** The source repos have not been read; the "known problems" in the PRD come from the spec only (TASK-005).
 - **Phase 3 is large** (47 tasks) and touches destructive operations. It must not start until Phase 2 (Action pipeline) passes its review.
@@ -93,6 +93,7 @@ These are open. Do not decide them silently; ask.
 | 2026-12-15 | TASK-001: created the monorepo skeleton. |
 | 2026-12-15 | TASK-002: configured Git, commit checking and the PR template; enabled `core.hooksPath=.githooks` locally. |
 | 2026-12-15 | TASK-003: set up pnpm 12.29.0 and uv 0.13.15 workspaces with committed lockfiles. |
+| 2026-12-15 | TASK-004: reviewed both upstream licences and chose the no-code-reuse path (ADR-034). |
 
 ## How to Update This File
 
