@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, externalizeDepsPlugin } from 'electron-vite';
 import type { HtmlTagDescriptor, Plugin } from 'vite';
@@ -74,7 +75,7 @@ export default defineConfig({
         '@': resolve('src'),
       },
     },
-    plugins: [react(), contentSecurityPolicyPlugin()],
+    plugins: [react(), tailwindcss(), contentSecurityPolicyPlugin()],
     build: {
       rollupOptions: {
         input: { index: resolve('src/index.html') },

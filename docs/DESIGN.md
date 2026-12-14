@@ -64,7 +64,7 @@ Colours are CSS variables in `src/lib/theme.css`, mapped into Tailwind. Componen
 | `--bg-surface` | `#FFFFFF` | Panels, tables, dialogs |
 | `--bg-sunken` | `#ECEEF2` | Inputs area, code blocks, table header |
 | `--border` | `#D8DCE3` | Dividers, outlines |
-| `--border-strong` | `#B4BCC8` | Input borders, focus-adjacent edges |
+| `--border-strong` | `#7D8998` | Input borders, focus-adjacent edges |
 | `--text` | `#14181F` | Primary text |
 | `--text-muted` | `#4F5B6B` | Secondary text |
 | `--accent` | `#0A6C8F` | Primary action, selection, links, focus ring |
@@ -73,6 +73,7 @@ Colours are CSS variables in `src/lib/theme.css`, mapped into Tailwind. Componen
 | `--on-accent` | `#FFFFFF` | Text on accent |
 | `--danger` | `#B42318` | Destructive actions, errors |
 | `--danger-subtle` | `#FDECEA` | Error and high-risk backgrounds |
+| `--on-danger` | `#FFFFFF` | Text on a solid destructive action |
 | `--warning` | `#9A5B00` | Warnings, medium risk |
 | `--warning-subtle` | `#FFF3DC` | Warning backgrounds |
 | `--success` | `#1B7A3D` | Success, healthy |
@@ -86,7 +87,7 @@ Colours are CSS variables in `src/lib/theme.css`, mapped into Tailwind. Componen
 | `--bg-surface` | `#171C23` |
 | `--bg-sunken` | `#0B0E12` |
 | `--border` | `#2A323D` |
-| `--border-strong` | `#3C4756` |
+| `--border-strong` | `#6F7C8E` |
 | `--text` | `#E6E9EE` |
 | `--text-muted` | `#9AA6B5` |
 | `--accent` | `#3CB4DC` |
@@ -95,12 +96,15 @@ Colours are CSS variables in `src/lib/theme.css`, mapped into Tailwind. Componen
 | `--on-accent` | `#04202B` |
 | `--danger` | `#FF7A6E` |
 | `--danger-subtle` | `#3A1714` |
+| `--on-danger` | `#04202B` |
 | `--warning` | `#F2B24C` |
 | `--warning-subtle` | `#33260C` |
 | `--success` | `#4CC380` |
 | `--success-subtle` | `#0F2A1C` |
 
 **Contrast requirement:** body text and meaningful UI must meet WCAG 2.2 AA (4.5:1 text, 3:1 UI components and focus indicators) in both themes. Verify every pairing with a contrast checker when the tokens are implemented; adjust the value, not the requirement.
+
+**Contrast verification (2026-12-15):** Every semantic text pair was checked in both themes, including text, muted text, accent, and status colours on all background and subtle-background tokens. The lowest text ratio is 4.64:1; `--on-danger` on `--danger` is 6.57:1 in light and 6.63:1 in dark. `--border-strong` was darkened in both themes and now has at least 3.06:1 against every surface and subtle background; the accent focus ring has at least 5.4:1 against the app and surface backgrounds. `--border` remains a low-contrast divider and must never be the only boundary of an interactive control.
 
 ### Theme behaviour
 
@@ -198,7 +202,7 @@ Shown in the title bar at all times: shield icon and the word **Administrator**,
 | **Primary** | Solid `--accent`, `--on-accent` text | The one main action in a view |
 | **Secondary** | `--bg-surface`, 1px `--border-strong`, `--text` | Other actions, Cancel, Preview |
 | **Ghost** | No border or fill; hover uses `--bg-sunken` | Toolbar, icon buttons, low-emphasis |
-| **Destructive** | Solid `--danger`, white text | Delete, block, end, remove |
+| **Destructive** | Solid `--danger`, `--on-danger` text | Delete, block, end, remove |
 | **Destructive outline** | `--danger` text and border | Destructive action that is not the main one |
 
 - Sizes: small 28px, medium 32px (default), large 40px. Radius 6px. Horizontal padding 12px (16px large).
@@ -339,32 +343,50 @@ Every screen and component handles all of these:
 
 ## Implementation
 
-### Tailwind mapping (`tailwind.config.ts`)
+### Tailwind mapping (`apps/desktop/src/lib/theme.css`)
 
-```ts
-theme: {
-  extend: {
-    colors: {
-      app: 'var(--bg-app)',
-      surface: 'var(--bg-surface)',
-      sunken: 'var(--bg-sunken)',
-      line: 'var(--border)',
-      'line-strong': 'var(--border-strong)',
-      ink: 'var(--text)',
-      muted: 'var(--text-muted)',
-      accent: { DEFAULT: 'var(--accent)', hover: 'var(--accent-hover)', subtle: 'var(--accent-subtle)', on: 'var(--on-accent)' },
-      danger: { DEFAULT: 'var(--danger)', subtle: 'var(--danger-subtle)' },
-      warning: { DEFAULT: 'var(--warning)', subtle: 'var(--warning-subtle)' },
-      success: { DEFAULT: 'var(--success)', subtle: 'var(--success-subtle)' },
-    },
-    fontFamily: {
-      sans: ['IBM Plex Sans', 'Segoe UI Variable', 'Segoe UI', 'system-ui', 'sans-serif'],
-      mono: ['IBM Plex Mono', 'Cascadia Mono', 'Consolas', 'monospace'],
-    },
-    borderRadius: { control: '6px', panel: '8px', dialog: '12px' },
-  },
+Tailwind 4 is configured CSS-first. The design tokens above live in `theme.css`
+as CSS variables and are mapped into Tailwind utilities with `@theme inline`;
+there is no `tailwind.config.ts`. The type-scale tokens (`--text-title` through
+`--text-mono`) and the data-theme selector are defined in the same file.
+
+```css
+@import "tailwindcss";
+
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-surface: var(--bg-surface);
+  --color-sunken: var(--bg-sunken);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-on: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-on: var(--on-danger);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
+
+  --font-sans: "IBM Plex Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-dialog: 12px;
 }
 ```
+
+The token block in `theme.css` is the only place raw colour values may appear.
+Light tokens are on `:root`; dark tokens apply through the system
+`prefers-color-scheme` media query and through `data-theme="dark"`. The theme
+switcher sets `data-theme` to the resolved light or dark value, so the colour
+scheme and the `dark:` variant agree.
 
 ### Rules for building
 

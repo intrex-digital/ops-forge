@@ -58,6 +58,10 @@ with:
 pnpm --filter @opsforge/desktop typecheck
 ```
 
+Tailwind 4 is configured CSS-first in `apps/desktop/src/lib/theme.css`. That
+file holds the light and dark design tokens and maps them to Tailwind
+utilities; it is the only place raw colour values belong.
+
 ## Python workspace
 
 The root `pyproject.toml` is the uv workspace and `backend` is its first member.

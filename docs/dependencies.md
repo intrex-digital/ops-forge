@@ -17,6 +17,8 @@
 | @types/node | 26.6.12 | MIT | Node types for the Electron main process |
 | @types/react | 19.3.4 | MIT | React types |
 | @types/react-dom | 19.3.0 | MIT | React DOM types |
+| @tailwindcss/vite | 4.3.5 | MIT | Tailwind integration for the Vite renderer build |
+| tailwindcss | 4.3.5 | MIT | Utility CSS and the design-token mapping |
 
 `electron-vite` is a build tool, not a runtime dependency. The renderer is
 bundled by Vite; Electron itself is provided by its own package at runtime.
