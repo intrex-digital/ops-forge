@@ -1,0 +1,31 @@
+# Normalize line endings in the repository.
+* text=auto eol=lf
+
+# Windows scripts keep their native line endings.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary assets and runtime data.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.zip binary
+*.exe binary
+*.dll binary
+*.evtx binary
+*.sqlite binary
+*.sqlite3 binary
+*.db binary
+
+# Keep lockfiles and generated contract code out of GitHub language statistics.
+pnpm-lock.yaml linguist-generated=true
+uv.lock linguist-generated=true
+packages/contract/generated/** linguist-generated=true

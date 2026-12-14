@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+
+toplevel=$(git rev-parse --show-toplevel)
+exec node "$toplevel/scripts/verify-commit.mjs" "$1"
