@@ -46,6 +46,10 @@ intentional, and review them with the lockfile.
 | ruff | 0.17.7 | MIT | Python linting and format checks |
 | mypy | 2.4.1 | MIT | Strict static type checking |
 | pytest | 9.2.0 | MIT | Python test runner |
+| fastapi | 0.168.1 | MIT | Local HTTP API framework |
+| pydantic | 2.14.4 | MIT | Request and response validation models |
+| uvicorn | 0.57.0 | BSD-3-Clause | Local ASGI server |
+| httpx2 | 2.18.1 | BSD-3-Clause | HTTP client used by FastAPI's test client |
 
 `electron-vite` is a build tool, not a runtime dependency. The renderer is
 bundled by Vite; Electron itself is provided by its own package at runtime.
