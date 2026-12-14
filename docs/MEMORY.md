@@ -10,7 +10,7 @@
 
 ## Current Status
 
-The monorepo skeleton, workspaces, upstream inventory and the Electron/React/Vite desktop baseline exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed). `docs/upstream-notes.md` lists all 15 Windows tools and all 86 IT Tools and the gaps each must close. The desktop app opens an empty window from the built renderer, with strict TypeScript and working path aliases.
+The monorepo skeleton, workspaces, upstream inventory and the Electron/React/Vite desktop baseline exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed). `docs/upstream-notes.md` lists all 15 Windows tools and all 86 IT Tools and the gaps each must close. The desktop app opens an empty window from the built renderer, with strict TypeScript, working path aliases and locked-down Electron defaults.
 
 The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Phase 0 can proceed without those answers.
 
@@ -31,6 +31,7 @@ The project is waiting on the owner's confirmation of the proposed items listed 
 - **TASK-005**: Inventoried the 15 Windows Power Tool tools and 86 IT Tools, with current behaviour and required fixes.
 - **TASK-006**: Initialized the Electron 45, React 19, TypeScript and Vite desktop app; the built app opens an empty local window.
 - **TASK-007**: Added strict separate Node and web TypeScript projects with `@/` and `@main/` path aliases.
+- **TASK-008**: Locked down Electron: context isolation, no Node integration, sandbox, navigation and new-window denial, permission denial, and a strict production CSP. Runtime checks confirmed no Node globals and blocked remote fetch/navigation.
 
 ## Current Task
 
@@ -38,7 +39,7 @@ None.
 
 ## Next Step
 
-Start **TASK-008**: configure Electron security defaults, strict CSP and local-content loading.
+Start **TASK-009**: configure Tailwind with the DESIGN.md tokens for light and dark themes.
 
 Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
 
@@ -46,7 +47,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 
 | Phase | Tasks | Done |
 |---|---|---|
-| Phase 0: Setup | 16 | 7 |
+| Phase 0: Setup | 16 | 8 |
 | Phase 1: Shell, backend link and command palette | 17 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | 0 |
@@ -55,7 +56,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 | Phase 6: Automation | 13 | 0 |
 | Phase 7: Remote management | 19 | 0 |
 | Phase 8: Packaging and release | 11 | 0 |
-| **Total** | **195** | **7** |
+| **Total** | **195** | **8** |
 
 ## Waiting for Owner Decisions
 
@@ -78,6 +79,8 @@ These are open. Do not decide them silently; ask.
 - **Colour contrast is unverified.** The token values in `DESIGN.md` must be checked against WCAG 2.2 AA in both themes when they are implemented (TASK-009).
 - **Phase 3 is large** (47 tasks) and touches destructive operations. It must not start until Phase 2 (Action pipeline) passes its review.
 - **No test VM exists yet.** Destructive tests must not run until it is set up (TASK-015).
+- **The preload bridge is not configured yet.** `electron-vite` therefore warns about a missing preload config; TASK-020 adds the typed allow-list.
+- **The production CSP is intentionally narrow.** It allows only `'self'` for connections and no frames. TASK-017/TASK-018 must add the loopback backend origin to `connect-src`, and TASK-100 must open a tightly scoped path for the sandboxed preview frame.
 
 ## Project Facts to Keep in Mind
 
@@ -99,6 +102,7 @@ These are open. Do not decide them silently; ask.
 | 2026-12-15 | TASK-005: inventoried both upstream apps and mapped the PRD fixes to current gaps. |
 | 2026-12-15 | TASK-006: added the Electron/React/Vite desktop baseline and verified the local window through the DevTools target list. |
 | 2026-12-15 | TASK-007: configured strict TypeScript projects and path aliases; type check and build pass. |
+| 2026-12-15 | TASK-008: locked down Electron navigation, permissions and CSP; production and dev runtime probes passed. |
 
 ## How to Update This File
 
