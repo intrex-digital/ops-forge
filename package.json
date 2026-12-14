@@ -7,8 +7,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "pnpm --filter @opsforge/desktop test && node --test scripts/verify-commit.test.mjs",
-    "test:commits": "node --test scripts/verify-commit.test.mjs",
+    "test": "pnpm --filter @opsforge/desktop test && pnpm run test:commits",
+    "test:commits": "node --test scripts/verify-commit.test.mjs scripts/verify-pr-title.test.mjs",
     "typecheck": "pnpm --filter @opsforge/desktop typecheck"
   },
   "devDependencies": {

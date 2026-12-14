@@ -53,6 +53,23 @@ Use `.github/pull_request_template.md`. A PR states the task and PRD
 requirement, how it was tested, and includes light- and dark-theme screenshots
 for UI work. Keep one logical change per PR.
 
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on a pull request or a push to `main`:
+
+- **commit-message** validates the pull request title against the same
+  Conventional Commits and task-reference rules as the local hook.
+- **desktop** runs pnpm install with the lockfile, lint, format check, type
+  check, tests and the desktop build.
+- **backend** runs `uv sync --locked`, Ruff check, Ruff format check, mypy and
+  pytest.
+
+The desktop, backend and title jobs run on `windows-latest`. Node is taken from
+`.node-version`; pnpm and uv are pinned to the versions in `packageManager` and
+the workflow. GitHub Actions are pinned to commit SHAs with the release tag in
+a comment. Update those SHAs and tags together and review the release notes
+before changing them.
+
 ## Branch protection notes
 
 Configure these in GitHub under **Settings → Branches** (or repository rulesets):
@@ -61,8 +78,7 @@ Configure these in GitHub under **Settings → Branches** (or repository ruleset
 - Require a pull request before merging, with at least one approving review.
 - Dismiss stale approvals when new commits are pushed.
 - Require all conversations to be resolved before merging.
-- Require the status checks to pass. The CI checks to add in TASK-014 are the
-  commit-message check, lint, type check and tests.
+- Require the status checks `commit-message`, `desktop` and `backend` to pass.
 - Do not allow bypassing the above settings for administrators. The repository
   owner keeps a documented emergency process instead.
 - Prefer squash merging so each PR contributes one Conventional Commit. Keep
