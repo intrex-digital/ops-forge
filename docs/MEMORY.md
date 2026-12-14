@@ -10,7 +10,7 @@
 
 ## Current Status
 
-The monorepo directory skeleton, both workspaces and the upstream inventory exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed). `docs/upstream-notes.md` lists all 15 Windows tools and all 86 IT Tools and the gaps each must close.
+The monorepo skeleton, workspaces, upstream inventory and the Electron/React/Vite desktop baseline exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed). `docs/upstream-notes.md` lists all 15 Windows tools and all 86 IT Tools and the gaps each must close. The desktop app opens an empty window from the built renderer.
 
 The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Phase 0 can proceed without those answers.
 
@@ -29,6 +29,7 @@ The project is waiting on the owner's confirmation of the proposed items listed 
 - **TASK-003**: Set up the pnpm and uv workspaces, pinned pnpm 12.29.0, generated both lockfiles and documented the setup.
 - **TASK-004**: Reviewed both upstream licences and recorded the no-code-reuse decision in `docs/upstream-notes.md` and ADR-034.
 - **TASK-005**: Inventoried the 15 Windows Power Tool tools and 86 IT Tools, with current behaviour and required fixes.
+- **TASK-006**: Initialized the Electron 45, React 19, TypeScript and Vite desktop app; the built app opens an empty local window.
 
 ## Current Task
 
@@ -36,7 +37,7 @@ None.
 
 ## Next Step
 
-Start **TASK-006**: initialize the Electron, React, TypeScript and Vite desktop app and show an empty window.
+Start **TASK-007**: configure TypeScript in strict mode with path aliases.
 
 Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
 
@@ -44,7 +45,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 
 | Phase | Tasks | Done |
 |---|---|---|
-| Phase 0: Setup | 16 | 5 |
+| Phase 0: Setup | 16 | 6 |
 | Phase 1: Shell, backend link and command palette | 17 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | 0 |
@@ -53,7 +54,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 | Phase 6: Automation | 13 | 0 |
 | Phase 7: Remote management | 19 | 0 |
 | Phase 8: Packaging and release | 11 | 0 |
-| **Total** | **195** | **5** |
+| **Total** | **195** | **6** |
 
 ## Waiting for Owner Decisions
 
@@ -95,6 +96,7 @@ These are open. Do not decide them silently; ask.
 | 2026-12-15 | TASK-003: set up pnpm 12.29.0 and uv 0.13.15 workspaces with committed lockfiles. |
 | 2026-12-15 | TASK-004: reviewed both upstream licences and chose the no-code-reuse path (ADR-034). |
 | 2026-12-15 | TASK-005: inventoried both upstream apps and mapped the PRD fixes to current gaps. |
+| 2026-12-15 | TASK-006: added the Electron/React/Vite desktop baseline and verified the local window through the DevTools target list. |
 
 ## How to Update This File
 

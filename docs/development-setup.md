@@ -34,6 +34,21 @@ The root package also holds repository scripts such as the commit-message
 tests. Feature dependencies belong in the package that uses them, not in the
 root package.
 
+### Desktop app
+
+The desktop app is built with electron-vite. Its main process source is under
+`apps/desktop/electron/main` and its React renderer under `apps/desktop/src`.
+Build output goes to `apps/desktop/out`, which is ignored by Git.
+
+```sh
+pnpm --filter @opsforge/desktop dev
+pnpm --filter @opsforge/desktop build
+pnpm --filter @opsforge/desktop start
+```
+
+`dev` starts the Vite renderer server and opens Electron with reload. `build`
+produces the main and renderer bundles. `start` previews the built app.
+
 ## Python workspace
 
 The root `pyproject.toml` is the uv workspace and `backend` is its first member.
