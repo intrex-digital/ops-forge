@@ -1,0 +1,103 @@
+# Project Memory
+
+> Current state of the project. Read this at the start of every session, after `RULES.md`.
+> `DECISIONS.md` = permanent decisions. `MEMORY.md` = where we are right now.
+> Update this file at the end of every task (see "How to Update This File").
+
+**Last updated:** 2026-12-15
+**Project:** OpsForge
+**Stage:** Planning complete, development not started
+
+## Current Status
+
+Planning documents are written. No repository, code or tooling exists yet.
+
+The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Development can start at TASK-001 once the owner says to begin. Phase 0 can proceed without most of those answers, except the licence check in TASK-004, which must finish before any code is reused or copied.
+
+## Completed
+
+- Project specification gathered: tech stack, 15 Windows tools, 86 IT Tools, new features and phase numbers 1, 2, 6 and 7.
+- `PRD.md` written (what and why).
+- `ARCHITECTURE.md` written (how it works, folder structure, 40 architectural rules).
+- `DESIGN.md` written (visual system, components, UX states).
+- `RULES.md` written (AI and developer rulebook).
+- `TASKS.md` written (195 tasks across Phases 0 to 8).
+- `DECISIONS.md` written (33 decisions: 14 accepted, 16 proposed, 3 pending).
+- `TEST_PLAN.md` written (252 tests across 32 areas, fix verification matrix, PRD success-criteria traceability).
+
+## Current Task
+
+None in progress.
+
+## Next Step
+
+Start **TASK-001**: create the monorepo skeleton and move `PRD.md`, `ARCHITECTURE.md` and `DESIGN.md` into `docs/` (keeping `RULES.md`, `TASKS.md`, `DECISIONS.md` and `MEMORY.md` at the root).
+
+Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
+
+## Progress
+
+| Phase | Tasks | Done |
+|---|---|---|
+| Phase 0: Setup | 16 | 0 |
+| Phase 1: Shell, backend link and command palette | 17 | 0 |
+| Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
+| Phase 3: Windows admin tools (15) | 47 | 0 |
+| Phase 4: Utility toolkit (86 tools) | 34 | 0 |
+| Phase 5: Monitoring and security | 20 | 0 |
+| Phase 6: Automation | 13 | 0 |
+| Phase 7: Remote management | 19 | 0 |
+| Phase 8: Packaging and release | 11 | 0 |
+| **Total** | **195** | **0** |
+
+## Waiting for Owner Decisions
+
+These are open. Do not decide them silently; ask.
+
+1. **Contents of Phases 3 to 5.** The spec defined only Phases 1, 2, 6 and 7. Phases 0, 3, 4, 5 and 8 were proposed (`TASKS.md`, ADR-030).
+2. **MVP and Out of Scope** sections of `PRD.md` are proposals, marked "to confirm". The PRD's Open Questions also ask for the first target users and the number of machines the first release should support.
+3. **ADR-006:** use PostgreSQL only in Phase 7 (the spec lists PostgreSQL without saying where).
+4. **ADR-019:** loopback HTTP with a per-launch token between UI and backend (alternative: named pipe).
+5. **ADR-027 and `DESIGN.md`:** IBM Plex fonts and the teal-blue accent, or supply brand colours, fonts and a logo.
+6. **ADR-022:** monorepo with pnpm and uv (open to other tools).
+7. **ADR-031 (pending):** whether code from the two source repos can be reused. Depends on the licence review in TASK-004.
+8. **ADR-032 (pending):** whether the interface needs Bengali text support.
+9. **ADR-033 (pending):** code-signing certificate and auto-update approach (needed before Phase 8).
+10. Confirm every remaining **Proposed** ADR, or change it with a superseding ADR.
+11. **Test plan questions** (`TEST_PLAN.md`, Open Questions): supported Windows versions, portable data location, timing targets, profile failure behaviour, remote command expiry, and a USB test device.
+
+## Known Issues and Risks
+
+- **Licences are unchecked.** IT Tools is, as far as I know, GPL-3.0; this is unverified, and the Windows Power Tool's licence has not been looked at. Until TASK-004 is done, do not copy code from either repo; rebuild from behaviour.
+- **Colour contrast is unverified.** The token values in `DESIGN.md` must be checked against WCAG 2.2 AA in both themes when they are implemented (TASK-009).
+- **Upstream behaviour not yet inventoried.** The source repos have not been read; the "known problems" in the PRD come from the spec only (TASK-005).
+- **Phase 3 is large** (47 tasks) and touches destructive operations. It must not start until Phase 2 (Action pipeline) passes its review.
+- **No test VM exists yet.** Destructive tests must not run until it is set up (TASK-015).
+
+## Project Facts to Keep in Mind
+
+- OpsForge is a Windows .exe that runs **as administrator**; safety comes before speed.
+- Two kinds of tools: **admin tools** (change the PC, always through the Action pipeline) and **utility tools** (86, offline, UI-only, never change the PC).
+- Secrets never go on a command line, in a log, or into storage.
+- Stack: Electron + React + TypeScript + Vite + Tailwind; Python backend; SQLite locally; PostgreSQL (see ADR-004 and ADR-006).
+- Work one task at a time, in order, with tests, review and a commit that includes the task ID.
+
+## Session Log
+
+| Date | What happened |
+|---|---|
+| 2026-12-15 | Wrote `PRD.md`, `ARCHITECTURE.md`, `DESIGN.md`, `RULES.md`, `TASKS.md`, `DECISIONS.md`, this file and `TEST_PLAN.md`. No code written. |
+
+## How to Update This File
+
+At the end of every task or session, the AI or developer must:
+
+1. Move the finished task's work into **Completed** (one line, include the task ID).
+2. Update **Current Task** and **Next Step**.
+3. Update the **Progress** table counts and the `[x]` marks in `TASKS.md`.
+4. Add new problems to **Known Issues and Risks**, and remove ones that are fixed.
+5. Move answered questions out of **Waiting for Owner Decisions** and record the outcome in `DECISIONS.md`.
+6. Add one line to the **Session Log**.
+7. Update **Last updated** and **Stage**.
+
+Keep this file short and current. Permanent decisions belong in `DECISIONS.md`, not here.
