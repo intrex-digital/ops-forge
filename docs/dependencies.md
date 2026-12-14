@@ -19,6 +19,8 @@
 | @types/react-dom | 19.3.0 | MIT | React DOM types |
 | @tailwindcss/vite | 4.3.5 | MIT | Tailwind integration for the Vite renderer build |
 | tailwindcss | 4.3.5 | MIT | Utility CSS and the design-token mapping |
+| @fontsource/ibm-plex-sans | 5.3.1 | OFL-1.1 | Bundled IBM Plex Sans (400, 500, 600) |
+| @fontsource/ibm-plex-mono | 5.3.2 | OFL-1.1 | Bundled IBM Plex Mono (400, 500) |
 
 `electron-vite` is a build tool, not a runtime dependency. The renderer is
 bundled by Vite; Electron itself is provided by its own package at runtime.

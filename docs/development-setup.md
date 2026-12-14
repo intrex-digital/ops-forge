@@ -62,6 +62,11 @@ Tailwind 4 is configured CSS-first in `apps/desktop/src/lib/theme.css`. That
 file holds the light and dark design tokens and maps them to Tailwind
 utilities; it is the only place raw colour values belong.
 
+IBM Plex Sans and IBM Plex Mono are imported from the Fontsource packages in
+`apps/desktop/src/lib/fonts.css`. Only the Latin subsets and the weights in
+`DESIGN.md` are included. The font files are bundled by Vite and the app never
+loads them from a network source.
+
 ## Python workspace
 
 The root `pyproject.toml` is the uv workspace and `backend` is its first member.

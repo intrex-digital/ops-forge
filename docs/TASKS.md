@@ -62,7 +62,7 @@ Phases 1, 2, 6 and 7 come from your spec. Phases 0, 3, 4, 5 and 8 are **proposed
 
 | Phase | Tasks | Range | Done |
 |---|---|---|---|
-| Phase 0: Setup | 16 | TASK-001 to TASK-016 | 9 |
+| Phase 0: Setup | 16 | TASK-001 to TASK-016 | 10 |
 | Phase 1: Shell, backend link and command palette | 17 | TASK-017 to TASK-033 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | TASK-034 to TASK-051 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | TASK-052 to TASK-098 | 0 |
@@ -71,9 +71,9 @@ Phases 1, 2, 6 and 7 come from your spec. Phases 0, 3, 4, 5 and 8 are **proposed
 | Phase 6: Automation | 13 | TASK-153 to TASK-165 | 0 |
 | Phase 7: Remote management | 19 | TASK-166 to TASK-184 | 0 |
 | Phase 8: Packaging and release | 11 | TASK-185 to TASK-195 | 0 |
-| **Total** | **195** | | **9** |
+| **Total** | **195** | | **10** |
 
-**Next task:** TASK-010
+**Next task:** TASK-011
 
 ---
 
@@ -96,7 +96,7 @@ _Proposed. Foundation before any feature work._
 - [x] **TASK-007** Configure TypeScript in strict mode with path aliases
 - [x] **TASK-008** Configure Electron security defaults: `contextIsolation` on, `nodeIntegration` off, `sandbox` on, strict CSP, local content only
 - [x] **TASK-009** Configure Tailwind with the DESIGN.md tokens (`theme.css` light and dark, Tailwind mapping)
-- [ ] **TASK-010** Bundle IBM Plex Sans and IBM Plex Mono locally (no network loading)
+- [x] **TASK-010** Bundle IBM Plex Sans and IBM Plex Mono locally (no network loading)
 - [ ] **TASK-011** Configure ESLint, Prettier and Vitest
 
 ### Backend setup

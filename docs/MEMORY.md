@@ -10,7 +10,7 @@
 
 ## Current Status
 
-The monorepo skeleton, workspaces, upstream inventory and the Electron/React/Vite desktop baseline exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed). `docs/upstream-notes.md` lists all 15 Windows tools and all 86 IT Tools and the gaps each must close. The desktop app opens an empty window from the built renderer, with strict TypeScript, working path aliases, locked-down Electron defaults and the light/dark design tokens mapped into Tailwind.
+The monorepo skeleton, workspaces, upstream inventory and the Electron/React/Vite desktop baseline exist. pnpm manages `apps/desktop`, `apps/dashboard` and `packages/contract`; uv manages the `backend` package. Lockfiles are committed and local environments are installed. The upstream licence review is complete: both repositories are reference material only, with no code reuse (ADR-034, proposed). `docs/upstream-notes.md` lists all 15 Windows tools and all 86 IT Tools and the gaps each must close. The desktop app opens an empty window from the built renderer, with strict TypeScript, working path aliases, locked-down Electron defaults, the light/dark design tokens mapped into Tailwind and IBM Plex fonts bundled offline.
 
 The project is waiting on the owner's confirmation of the proposed items listed under "Waiting for Owner Decisions". Phase 0 can proceed without those answers.
 
@@ -33,6 +33,7 @@ The project is waiting on the owner's confirmation of the proposed items listed 
 - **TASK-007**: Added strict separate Node and web TypeScript projects with `@/` and `@main/` path aliases.
 - **TASK-008**: Locked down Electron: context isolation, no Node integration, sandbox, navigation and new-window denial, permission denial, and a strict production CSP. Runtime checks confirmed no Node globals and blocked remote fetch/navigation.
 - **TASK-009**: Configured Tailwind 4 with the design tokens and type scale. Verified light/dark token values at runtime, corrected the border-strong and destructive-button contrast, and documented the verification.
+- **TASK-010**: Bundled IBM Plex Sans (400, 500, 600) and IBM Plex Mono (400, 500) from Latin subsets; runtime checks confirmed all five faces load from local files.
 
 ## Current Task
 
@@ -40,7 +41,7 @@ None.
 
 ## Next Step
 
-Start **TASK-010**: bundle IBM Plex Sans and IBM Plex Mono locally.
+Start **TASK-011**: configure ESLint, Prettier and Vitest.
 
 Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspaces, licences, inventory of the two source repos), then frontend and backend setup, then CI and the test VM.
 
@@ -48,7 +49,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 
 | Phase | Tasks | Done |
 |---|---|---|
-| Phase 0: Setup | 16 | 9 |
+| Phase 0: Setup | 16 | 10 |
 | Phase 1: Shell, backend link and command palette | 17 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | 0 |
@@ -57,7 +58,7 @@ Suggested order inside Phase 0: TASK-001 to TASK-005 (repository, Git, workspace
 | Phase 6: Automation | 13 | 0 |
 | Phase 7: Remote management | 19 | 0 |
 | Phase 8: Packaging and release | 11 | 0 |
-| **Total** | **195** | **9** |
+| **Total** | **195** | **10** |
 
 ## Waiting for Owner Decisions
 
@@ -104,6 +105,7 @@ These are open. Do not decide them silently; ask.
 | 2026-12-15 | TASK-007: configured strict TypeScript projects and path aliases; type check and build pass. |
 | 2026-12-15 | TASK-008: locked down Electron navigation, permissions and CSP; production and dev runtime probes passed. |
 | 2026-12-15 | TASK-009: added Tailwind 4 and design tokens; corrected border and on-danger contrast and verified all tested semantic pairs. |
+| 2026-12-15 | TASK-010: bundled the five IBM Plex font faces locally and verified them at runtime. |
 
 ## How to Update This File
 
