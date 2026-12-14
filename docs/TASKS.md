@@ -62,7 +62,7 @@ Phases 1, 2, 6 and 7 come from your spec. Phases 0, 3, 4, 5 and 8 are **proposed
 
 | Phase | Tasks | Range | Done |
 |---|---|---|---|
-| Phase 0: Setup | 16 | TASK-001 to TASK-016 | 4 |
+| Phase 0: Setup | 16 | TASK-001 to TASK-016 | 5 |
 | Phase 1: Shell, backend link and command palette | 17 | TASK-017 to TASK-033 | 0 |
 | Phase 2: Action pipeline, audit log, activity history and dry run | 18 | TASK-034 to TASK-051 | 0 |
 | Phase 3: Windows admin tools (15) | 47 | TASK-052 to TASK-098 | 0 |
@@ -71,9 +71,9 @@ Phases 1, 2, 6 and 7 come from your spec. Phases 0, 3, 4, 5 and 8 are **proposed
 | Phase 6: Automation | 13 | TASK-153 to TASK-165 | 0 |
 | Phase 7: Remote management | 19 | TASK-166 to TASK-184 | 0 |
 | Phase 8: Packaging and release | 11 | TASK-185 to TASK-195 | 0 |
-| **Total** | **195** | | **4** |
+| **Total** | **195** | | **5** |
 
-**Next task:** TASK-005
+**Next task:** TASK-006
 
 ---
 
@@ -88,7 +88,7 @@ _Proposed. Foundation before any feature work._
 - [x] **TASK-002** Configure Git: `.gitignore`, `.gitattributes`, branch protection notes, Conventional Commits check, PR template
 - [x] **TASK-003** Set up workspaces: pnpm for the UI packages, uv for Python
 - [x] **TASK-004** Record the licences of both source repos and decide what can be reused or must be rebuilt (IT Tools is, as far as I know, GPL-3.0; confirm both) in `docs/upstream-notes.md`
-- [ ] **TASK-005** Inventory both source repos: list each tool, current behaviour and known problems in `docs/upstream-notes.md`
+- [x] **TASK-005** Inventory both source repos: list each tool, current behaviour and known problems in `docs/upstream-notes.md`
 
 ### Frontend setup
 
