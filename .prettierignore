@@ -1,0 +1,10 @@
+docs/
+README.md
+node_modules/
+out/
+dist/
+coverage/
+.venv/
+pnpm-lock.yaml
+uv.lock
+packages/contract/generated/

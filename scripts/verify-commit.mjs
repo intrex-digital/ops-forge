@@ -21,7 +21,8 @@ const CONVENTIONAL_COMMIT = new RegExp(
   `^(?<type>${ALLOWED_TYPES.join('|')})(?:\\((?<scope>[a-z0-9][a-z0-9-]*)\\))?(?<breaking>!)?: (?<subject>\\S.*)$`,
 );
 const TASK_REFERENCE = / \(TASK-\d{3}[a-z]?\)$/;
-const GENERATED_MERGE_OR_REVERT = /^(Merge (?:branch|pull request|remote-tracking branch) |Revert ")/;
+const GENERATED_MERGE_OR_REVERT =
+  /^(Merge (?:branch|pull request|remote-tracking branch) |Revert ")/;
 const MAX_HEADER_LENGTH = 100;
 
 /**

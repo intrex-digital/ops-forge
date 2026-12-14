@@ -3,6 +3,10 @@
 > Every direct package is pinned. Additions need a reason and a licence note.
 > Transitive versions are fixed by the committed lockfiles.
 
+pnpm 12 records newly published direct packages in `minimumReleaseAgeExclude`
+in `pnpm-workspace.yaml`. Keep those entries only while the pinned version is
+intentional, and review them with the lockfile.
+
 ## Desktop
 
 | Package | Version | Licence | Why |
@@ -21,6 +25,18 @@
 | tailwindcss | 4.3.5 | MIT | Utility CSS and the design-token mapping |
 | @fontsource/ibm-plex-sans | 5.3.1 | OFL-1.1 | Bundled IBM Plex Sans (400, 500, 600) |
 | @fontsource/ibm-plex-mono | 5.3.2 | OFL-1.1 | Bundled IBM Plex Mono (400, 500) |
+| vitest | 5.1.2 | MIT | Desktop unit test runner |
+
+## Repository tooling
+
+| Package | Version | Licence | Why |
+|---|---|---|---|
+| eslint | 10.17.0 | MIT | Repository linting with type-aware TypeScript rules |
+| @eslint/js | 10.0.1 | MIT | ESLint recommended JavaScript rules |
+| typescript-eslint | 8.76.0 | MIT | TypeScript parser, plugin and type-aware rules |
+| eslint-plugin-react-hooks | 7.1.1 | MIT | React hooks rules for the renderer |
+| globals | 17.15.0 | MIT | Browser and Node global definitions for ESLint |
+| prettier | 3.10.3 | MIT | Code formatting and format checks |
 
 `electron-vite` is a build tool, not a runtime dependency. The renderer is
 bundled by Vite; Electron itself is provided by its own package at runtime.

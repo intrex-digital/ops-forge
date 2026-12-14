@@ -67,6 +67,20 @@ IBM Plex Sans and IBM Plex Mono are imported from the Fontsource packages in
 `DESIGN.md` are included. The font files are bundled by Vite and the app never
 loads them from a network source.
 
+### Repository checks
+
+Run these from the repository root:
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm format:check
+```
+
+`pnpm format` rewrites the files Prettier owns. Docs, lockfiles and build output
+are excluded in `.prettierignore`; do not reformat unrelated documents.
+
 ## Python workspace
 
 The root `pyproject.toml` is the uv workspace and `backend` is its first member.
