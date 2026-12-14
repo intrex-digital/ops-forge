@@ -49,6 +49,15 @@ pnpm --filter @opsforge/desktop start
 `dev` starts the Vite renderer server and opens Electron with reload. `build`
 produces the main and renderer bundles. `start` previews the built app.
 
+TypeScript runs in strict mode with separate Node (main process) and web
+(renderer) configurations. The renderer alias `@/` maps to `apps/desktop/src/`
+and the main alias `@main/` maps to `apps/desktop/electron/main/`. Check types
+with:
+
+```sh
+pnpm --filter @opsforge/desktop typecheck
+```
+
 ## Python workspace
 
 The root `pyproject.toml` is the uv workspace and `backend` is its first member.

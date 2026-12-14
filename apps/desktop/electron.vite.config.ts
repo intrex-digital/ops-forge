@@ -6,6 +6,11 @@ import { defineConfig, externalizeDepsPlugin } from 'electron-vite';
 export default defineConfig({
   main: {
     plugins: [externalizeDepsPlugin()],
+    resolve: {
+      alias: {
+        '@main': resolve('electron/main'),
+      },
+    },
     build: {
       rollupOptions: {
         input: { index: resolve('electron/main/index.ts') },
@@ -14,6 +19,11 @@ export default defineConfig({
   },
   renderer: {
     root: resolve('src'),
+    resolve: {
+      alias: {
+        '@': resolve('src'),
+      },
+    },
     plugins: [react()],
     build: {
       rollupOptions: {
